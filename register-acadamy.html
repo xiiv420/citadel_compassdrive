@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Starter Page - Hidayah Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Hidayah
+  * Template URL: https://bootstrapmade.com/hidayah-free-simple-html-template-for-corporate/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+    <style>/* Registration Form Styles - Modernized */
+.registration-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 12px;
+  border-radius: 6px;
+  background: #e9ecef;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+.progress-bar .progress {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff7a18, #ffb347);
+  width: 0%;
+  transition: width 0.5s ease, background 0.3s ease;
+}
+
+/* Step Indicators */
+.step-indicators {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  position: relative;
+}
+.step-indicator {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+.step-indicator:not(:last-child):after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: #dee2e6;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+.step-number {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  background: #dee2e6;
+  color: #495057;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+.step-indicator.active .step-number {
+  background: linear-gradient(135deg, #ff7a18, #ffb347);
+  box-shadow: 0 0 10px rgba(255, 165, 0, 0.6);
+  color: #fff;
+  transform: scale(1.1);
+}
+.step-title {
+  font-size: 14px;
+  color: #6c757d;
+}
+.step-indicator.active .step-title {
+  color: #ff7a18;
+  font-weight: 600;
+}
+
+/* Inputs */
+.form-control {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background: #fff;
+  transition: all 0.3s;
+}
+.form-control:focus {
+  border-color: #ff7a18;
+  box-shadow: 0 0 0 0.25rem rgba(255, 122, 24, 0.25);
+}
+
+/* Buttons */
+.btn-next, .btn-prev, .btn-submit {
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn-next, .btn-submit {
+  background: linear-gradient(135deg, #ff7a18, #ffb347);
+  border: none;
+  color: white;
+}
+.btn-next:hover, .btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255,122,24,0.3);
+}
+.btn-next:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.btn-prev {
+  background: #fff;
+  border: 1px solid #ced4da;
+  color: #495057;
+}
+.btn-prev:hover {
+  background: #f1f1f1;
+}
+
+/* Password Strength */
+.password-strength {
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.password-strength-bar {
+  height: 100%;
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: 5px;
+}
+.password-weak {
+  background: #ff4d4f;
+}
+.password-medium {
+  background: #ffa502;
+}
+.password-strong {
+  background: #2ed573;
+}
+
+/* Requirements List */
+.requirement-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+.requirement-item {
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #6c757d;
+  transition: all 0.3s;
+}
+.requirement-item.valid {
+  color: #2ed573;
+  font-weight: 500;
+  transform: translateX(4px);
+}
+.requirement-item.valid:before {
+  content: "✓ ";
+}
+.requirement-item.invalid:before {
+  content: "✗ ";
+  color: #ff4d4f;
+}
+
+/* Drop Zone */
+.drop-zone {
+  border: 2px dashed #ff7a18;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 122, 24, 0.05);
+}
+.drop-zone:hover {
+  background: rgba(255, 122, 24, 0.1);
+  transform: scale(1.02);
+}
+.drop-zone.active {
+  border-color: #ffb347;
+  background: rgba(255, 122, 24, 0.15);
+}
+.drop-zone i {
+  font-size: 50px;
+  color: #ff7a18;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+.drop-zone.active i {
+  transform: scale(1.1);
+}
+.file-name {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #495057;
+  font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+  </style>
+</head>
+
+<body class="starter-page-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="/assets/img/logo-wp-white.png" alt="Compass Academy Logo" style="height: 200px; margin-right: 10px;">
+        <h1>Compass Academy</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="courses.html" >Courses</a></li>
+
+          <li class="dropdown"><a href="province.html" ><span>province</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li class="dropdown"><a href="courses_nova-scotia.html"><span>Nova Scotia</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="citadel.html">Citadel Driving Academy</a></li>
+                  <li><a href="learn2drive.html">Learn2Drive</a></li>
+                  <li><a href="excel-driving-school.html">Excel Driving School</a></li>
+                  <li><a href="road-test-driving-school.html">Road Test Driving School</a></li>
+                  <li><a href="highschool-driving-academy.html">Highschool Driving Academy</a></li>
+                  <li><a href="greenzone-driving-school.html">Green Zone Driving School</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="login-acadamy.html" style="display: flex; align-items: center; gap: 6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0
+                        3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1
+                        12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+              </svg>
+              <span style="font-weight: 500;" class="active">Login / Signup</span>
+            </a>
+            <ul>
+              <li><a href="register-bridge.html">Acadamy</a></li>
+              <li><a href="register-bridge.html">student</a></li>
+            </ul>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+        <div class="page-title" style="background: url('assets/img/gifs/home-page3.gif') center center / cover no-repeat; position: relative; min-height: 300px;">
+        <!-- Dark overlay -->
+        <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1;"></div>
+
+        <!-- Foreground content -->
+        <div class="container" style="position: relative; z-index: 2; padding-top: 60px; padding-bottom: 60px;">
+            <h1 style="color: orange; font-size: 36px; font-weight: bold;">Bring Your Academy Onboard</h1>
+            <nav class="breadcrumbs">
+            <ol style="list-style: none; display: flex; gap: 8px; justify-content: center; padding: 0; margin-top: 10px; color: #fff;">
+                <li><a href="index.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+                <li class="current" style="color: #fff;">› register-acadamy</li>
+            </ol>
+            </nav>
+        </div>
+    </div>
+    <!-- Starter Section Section -->
+    <section id="starter-section" class="starter-section section" data-aos="fade-up">
+        <style>
+            /* Register Section Styles */
+            #starter-section {
+            background: radial-gradient(1200px 600px at 10% -10%, #fff1e3 0%, rgba(255,240,224,0) 60%),
+                        radial-gradient(1200px 600px at 110% 110%, #ffe1c7 0%, rgba(255,225,199,0) 60%),
+                        #fff;
+            }
+
+            #starter-section .reg-shell { position: relative; }
+            #starter-section .floater { position: absolute; border-radius: 20px; filter: blur(0.3px); opacity: .15; animation: floatY 7s ease-in-out infinite; pointer-events: none; }
+            #starter-section .floater.one { width: 140px; height: 140px; left: -30px; top: -30px; background: linear-gradient(135deg,#ff7a18,#ffb347); }
+            #starter-section .floater.two { width: 220px; height: 90px; right: -40px; bottom: -30px; background: linear-gradient(135deg,#ffb347,#ffd79d); animation-delay: 1.5s; }
+            @keyframes floatY { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+
+            #starter-section .reg-card { background: rgba(255,255,255,0.9); border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.12); overflow: hidden; backdrop-filter: blur(8px); }
+            #starter-section .reg-visual { background: linear-gradient(135deg,#fff5eb,#ffe8d6); padding: 28px; }
+            #starter-section .reg-visual img { width: 100%; max-height: 380px; object-fit: contain; filter: drop-shadow(0 12px 28px rgba(0,0,0,.12)); }
+            #starter-section .badge-new { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: 0 6px 18px rgba(255,122,24,0.18); font-weight: 600; color: #ff7a18; }
+
+            /* Stepper */
+            #starter-section .stepper { display: flex; justify-content: space-between; margin-bottom: 18px; position: relative; }
+            #starter-section .stepper::before {
+            content:""; position:absolute; top:22px; left:0; right:0; height:4px; background:#eee; z-index:0;
+            }
+            #starter-section .step { text-align:center; position: relative; flex:1; z-index:1; }
+            #starter-section .circle {
+            width: 44px; height: 44px;
+            display:flex; align-items:center; justify-content:center;
+            border-radius: 50%; margin: 0 auto 6px;
+            background:#fff; border:3px solid #eee; font-weight:700; color:#6c757d;
+            transition: .3s; box-shadow: 0 4px 12px rgba(0,0,0,.06);
+            }
+            #starter-section .step.active .circle {
+            border-color:#ff7a18; color:#fff; background: linear-gradient(135deg,#ff7a18,#ffb347); transform: scale(1.05);
+            }
+            #starter-section .step.completed .circle { background:#28a745; color:#fff; border-color:#28a745; }
+            #starter-section .label { font-size:12px; color:#6c757d; font-weight:600; }
+            #starter-section .step.active .label { color:#ff7a18; }
+
+            /* Progress bar */
+            #starter-section .bar-wrap { height: 10px; background:#f1f3f5; border-radius: 999px; overflow: hidden; }
+            #starter-section .bar { height:100%; width:0%; background: linear-gradient(90deg,#ff7a18,#ffb347); transition: width .5s cubic-bezier(.65,0,.35,1); }
+
+            /* Fields */
+            #starter-section .form-floating>.form-control,
+            #starter-section .form-floating>.form-select {
+            border-radius:14px; border:2px solid #e8ecf2; padding-left:16px; box-shadow:0 2px 8px rgba(0,0,0,.04); transition:.25s;
+            }
+            #starter-section .form-floating>.form-control:focus,
+            #starter-section .form-floating>.form-select:focus { border-color:#ff9a4d; box-shadow:0 0 0 .2rem rgba(255,154,77,.18); transform:translateY(-1px); }
+            #starter-section .invalid-msg { font-size:12px; color:#e03131; margin-top:6px; display:none; }
+            #starter-section .invalid .invalid-msg { display:block; }
+
+            /* Upload */
+            #starter-section .drop { border:2px dashed #ff9a4d; border-radius:16px; padding:22px; text-align:center; background: rgba(255,154,77,.06); transition:.25s; }
+            #starter-section .drop:hover { background: rgba(255,154,77,.12); transform:translateY(-2px); }
+            #starter-section .file-name { font-size:14px; color:#495057; font-weight:600; margin-top:6px; }
+
+            /* Buttons */
+            #starter-section .btn-grad { background: linear-gradient(135deg,#ff7a18,#ffb347); color:#fff; border:0; box-shadow:0 10px 20px rgba(255,122,24,.25); }
+            #starter-section .btn-grad:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(255,122,24,.35); }
+            #starter-section .btn-pill { border-radius:14px; padding:12px 22px; font-weight:700; }
+
+            /* Success */
+            #starter-section .success-pane { display:none; text-align:center; padding:24px 10px; }
+            #starter-section .success-pane.show { display:block; }
+            #starter-section .success-icon { font-size:60px; color:#2ed573; }
+        </style>
+
+        <div class="container reg-shell py-5" data-aos="fade-up">
+            <span class="floater one"></span>
+            <span class="floater two"></span>
+
+            <!-- Title -->
+            <div class="section-title text-center mb-4">
+            <h2 class="mb-2">Enroll Now</h2>
+            <div><span>Join Our Network</span> <span class="description-title">Register Your Academy</span></div>
+            </div>
+
+            <div class="reg-card row g-0">
+            <!-- Side -->
+            <div class="col-lg-5 reg-visual d-flex flex-column justify-content-between">
+                <div>
+                <span class="badge-new"><i class="bi bi-stars"></i> Faster Onboarding</span>
+                <h3 class="mt-3 mb-2">Bring Your Academy Onboard</h3>
+                <p class="text-muted mb-4">Beautiful, quick, and secure multi-step registration.</p>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-shield-check text-success me-2"></i>
+                  <span>Secure encrypted data transmission</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                  <i class="bi bi-clock-history text-primary me-2"></i>
+                  <span>Quick process - takes less than 5 minutes</span>
+                </div>
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-person-check text-warning me-2"></i>
+                  <span>Get verified within 24 hours</span>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="col-lg-7 p-4 p-md-5">
+                <div class="bar-wrap mb-3"><div class="bar" id="rg-progress"></div></div>
+                <div class="stepper mb-4" id="rg-stepper">
+                <div class="step active" data-step="1"><div class="circle">1</div><div class="label">Personal</div></div>
+                <div class="step" data-step="2"><div class="circle">2</div><div class="label">Contact</div></div>
+                <div class="step" data-step="3"><div class="circle">3</div><div class="label">Academy Info</div></div>
+                <div class="step" data-step="4"><div class="circle">4</div><div class="label">Verify</div></div>
+                </div>
+
+                <form id="registration-form" novalidate>
+                <!-- STEP 1 -->
+                <div class="rg-step" data-step="1">
+                    <h4 class="mb-3">Personal Information</h4>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                        <label for="firstName">First Name</label>
+                    </div>
+                    <div class="invalid-msg">Please enter first name.</div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="middleName" placeholder="Middle Name">
+                        <label for="middleName">Middle Name (Optional)</label>
+                    </div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                        <label for="lastName">Last Name</label>
+                    </div>
+                    <div class="invalid-msg">Please enter last name.</div>
+                    </div>
+                    <button type="button" class="btn btn-grad btn-pill next-btn">Next</button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="rg-step d-none" data-step="2">
+                    <h4 class="mb-3">Contact Information</h4>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                        <label for="email">Email</label>
+                    </div>
+                    <div class="invalid-msg">Email must be in the format: user@example.com</div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="password" placeholder="Password" required>
+                        <label for="password">Password</label>
+                    </div>
+                    <div class="invalid-msg">Enter a password.</div>
+                    <!-- Password checklist -->
+                    <ul class="text-muted small mt-2" id="password-rules">
+                        <li id="rule-letters">At least 6 letters</li>
+                        <li id="rule-digits">At least 4 digits</li>
+                        <li id="rule-symbol">At least 1 symbol</li>
+                        <li id="rule-uppercase">At least 1 uppercase letter</li>
+                    </ul>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="confirmPassword" placeholder="Retype Password" required>
+                        <label for="confirmPassword">Retype Password</label>
+                    </div>
+                    <div class="invalid-msg">Passwords must match.</div>
+                    </div>
+                    <button type="button" class="btn btn-grad btn-pill prev-btn">Back</button>
+                    <button type="button" class="btn btn-grad btn-pill next-btn">Next</button>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="rg-step d-none" data-step="3">
+                    <h4 class="mb-3">Academy Information</h4>
+                    <div class="mb-3">
+                    <label class="form-label">Identification Type</label>
+                    <select class="form-select" id="idType" required>
+                        <option value="">Select ID type</option>
+                        <option value="passport">Passport</option>
+                        <option value="cin">CIN</option>
+                    </select>
+                    <div class="invalid-msg">Please select Passport or CIN.</div>
+                    </div>
+                    <div class="mb-3 d-none" id="idNumberWrap">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="idNumber" placeholder="ID Number">
+                        <label for="idNumber">ID Number</label>
+                    </div>
+                    <div class="invalid-msg">Please enter your ID number.</div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="academyName" placeholder="Academy Name" required>
+                        <label for="academyName">Academy Name</label>
+                    </div>
+                    <div class="invalid-msg">Please enter academy name.</div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="academyAddress" placeholder="Academy Address" required>
+                        <label for="academyAddress">Academy Address</label>
+                    </div>
+                    <div class="invalid-msg">Please enter academy address.</div>
+                    </div>
+                    <div class="mb-3">
+                    <div class="form-floating">
+                        <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required>
+                        <label for="phone">Phone Number</label>
+                    </div>
+                    <div class="invalid-msg">Enter valid phone number.</div>
+                    </div>
+                    <div class="mb-3">
+                    <label class="form-label">Upload Logo</label>
+                    <div class="drop">
+                        <input type="file" class="form-control" id="logoFile" accept="image/*">
+                        <p class="text-muted">Drag & drop or click to upload</p>
+                        <div id="logoError" class="invalid-msg">Please upload your logo.</div>
+                    </div>
+                    </div>
+                    <button type="button" class="btn btn-grad btn-pill prev-btn">Back</button>
+                    <button type="button" class="btn btn-grad btn-pill next-btn">Next</button>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="rg-step d-none" data-step="4">
+                    <h4 class="mb-3">Verify & Submit</h4>
+                    <p>Review your details and submit.</p>
+                    <button type="button" class="btn btn-grad btn-pill prev-btn">Back</button>
+                    <button type="submit" class="btn btn-grad btn-pill">Submit</button>
+                </div>
+                </form>
+
+                <div class="success-pane">
+                <i class="bi bi-check-circle success-icon"></i>
+                <h4 class="mt-3">Registration Successful!</h4>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <script>
+        (() => {
+        const section = document.querySelector('#starter-section');
+        const steps = section.querySelectorAll('.rg-step');
+        const stepper = section.querySelectorAll('#rg-stepper .step');
+        const progress = section.querySelector('#rg-progress');
+        const form = section.querySelector('#registration-form');
+        const idType = section.querySelector('#idType');
+        const idNumberWrap = section.querySelector('#idNumberWrap');
+        const idNumber = section.querySelector('#idNumber');
+        const logoFile = section.querySelector('#logoFile');
+        const logoError = section.querySelector('#logoError');
+        const password = section.querySelector('#password');
+        const confirmPassword = section.querySelector('#confirmPassword');
+        const email = section.querySelector('#email');
+        let current = 0;
+
+        function showStep(i) {
+            steps.forEach((s, idx)=>s.classList.toggle('d-none', idx!==i));
+            stepper.forEach((s, idx)=>{
+            s.classList.toggle('active', idx===i);
+            s.classList.toggle('completed', idx<i);
+            });
+            progress.style.width = ((i)/(steps.length-1))*100+'%';
+        }
+
+        function validateStep(i) {
+            let valid = true;
+            const inputs = steps[i].querySelectorAll('input,select');
+            inputs.forEach(inp=>{
+            if (!inp.checkValidity()) valid = false;
+            });
+
+            // Step 2 custom validation
+            if (i === 1) {
+                // Email must end with @example.com
+                const emailPattern =  /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email.value.trim())) {
+                    valid = false;
+                    email.classList.add("is-invalid");
+                } else {
+                    email.classList.remove("is-invalid");
+                }
+
+                // Password rules
+                const passVal = password.value;
+                const letters = (passVal.match(/[a-zA-Z]/g) || []).length >= 6;
+                const digits = (passVal.match(/[0-9]/g) || []).length >= 4;
+                const symbol = /[^A-Za-z0-9]/.test(passVal);
+                const uppercase = /[A-Z]/.test(passVal);
+
+                document.querySelector("#rule-letters").style.color = letters ? "green" : "red";
+                document.querySelector("#rule-digits").style.color = digits ? "green" : "red";
+                document.querySelector("#rule-symbol").style.color = symbol ? "green" : "red";
+                document.querySelector("#rule-uppercase").style.color = uppercase ? "green" : "red";
+
+                if (!(letters && digits && symbol && uppercase)) valid = false;
+
+                // Confirm password
+                if (password.value !== confirmPassword.value || !confirmPassword.value) {
+                    valid = false;
+                    confirmPassword.classList.add("is-invalid");
+                } else {
+                    confirmPassword.classList.remove("is-invalid");
+                }
+            }
+
+            // Step 3 extra rules
+            if (i===2) {
+                if (!idType.value) valid = false;
+                if (!idNumberWrap.classList.contains('d-none') && !/^[A-Za-z0-9]{4,20}$/.test(idNumber.value.trim())) valid = false;
+                if (!logoFile.files.length) { logoError.style.display='block'; valid=false; } else { logoError.style.display='none'; }
+            }
+            return valid;
+        }
+        section.addEventListener('click', e=>{
+            if (e.target.classList.contains('next-btn')) {
+                if (validateStep(current)) {
+                    current++;
+                    showStep(current);
+                }
+            }
+            if (e.target.classList.contains('prev-btn')) {
+                current--;
+                showStep(current);
+            }
+        });
+
+        idType.addEventListener('change', ()=>{
+            if (idType.value) {
+                idNumberWrap.classList.remove('d-none');
+                idNumber.required = true;
+            } else {
+                idNumberWrap.classList.add('d-none');
+                idNumber.required = false;
+            }
+        });
+
+        // Live password checklist updates
+        password.addEventListener("input", ()=>{
+            const passVal = password.value;
+            const letters = (passVal.match(/[a-zA-Z]/g) || []).length >= 6;
+            const digits = (passVal.match(/[0-9]/g) || []).length >= 4;
+            const symbol = /[^A-Za-z0-9]/.test(passVal);
+            const uppercase = /[A-Z]/.test(passVal);
+
+            document.querySelector("#rule-letters").style.color = letters ? "green" : "red";
+            document.querySelector("#rule-digits").style.color = digits ? "green" : "red";
+            document.querySelector("#rule-symbol").style.color = symbol ? "green" : "red";
+            document.querySelector("#rule-uppercase").style.color = uppercase ? "green" : "red";
+        });
+
+        form.addEventListener('submit', e=>{
+            e.preventDefault();
+            if (validateStep(current)) {
+                form.style.display='none';
+                section.querySelector('.success-pane').classList.add('show');
+                progress.style.width='100%';
+                stepper.forEach(s=>s.classList.add('completed'));
+            }
+        });
+
+        showStep(current);
+        })();
+    </script>
+    </section>
+
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Compass Drive</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>290 Main Avet</p>
+            <p>Halifax, NS B3M 3V3</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 902-441-7441</span></p>
+            <p><strong>Email:</strong> <span>info@example.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Web Development</a></li>
+            <li><a href="#">Product Management</a></li>
+            <li><a href="#">Marketing</a></li>
+            <li><a href="#">Graphic Design</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Compass Drive</strong> <span>All Rights Reserved</span></p>
+
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+    <!-- ======= REPLACED REGISTER SECTION END ======= -->
+
+
+
+</body>
+
+</html>

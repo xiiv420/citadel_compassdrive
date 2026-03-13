@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Courses - Compass Academy</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/logo-wp-white.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Hidayah
+  * Template URL: https://bootstrapmade.com/hidayah-free-simple-html-template-for-corporate/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  
+  <style>
+    /* Custom styles for the course page */
+    .course-hero {
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      color: white;
+      padding: 40px 0;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    
+    .course-badge {
+      background: #ff9f43;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    
+    .rating {
+      color: #ffc107;
+      margin-right: 10px;
+    }
+    
+    .enroll-btn {
+      background: #ff6b6b;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-block;
+      margin-top: 20px;
+    }
+    
+    .enroll-btn:hover {
+      background: #ff5252;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+    }
+    
+    .course-feature {
+      text-align: center;
+      padding: 20px;
+      border-radius: 10px;
+      background: #f8f9fa;
+      transition: all 0.3s;
+      height: 100%;
+    }
+    
+    .course-feature:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .course-feature i {
+      font-size: 2.5rem;
+      color: #ff7e5f;
+      margin-bottom: 15px;
+    }
+    
+    .module-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+    
+    .module-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .module-header {
+      background: #4ecdc4;
+      color: white;
+      padding: 15px 20px;
+      font-weight: 600;
+    }
+    
+    .module-body {
+      padding: 20px;
+      background: white;
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .testimonial-card:after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 60px;
+    color: #f1f1f1;
+    font-family: Arial;
+    }
+
+    
+    .student-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+    
+    .faq-item {
+      margin-bottom: 15px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    
+    .faq-question {
+      padding: 15px 20px;
+      background: #4ecdc4;
+      color: white;
+      cursor: pointer;
+      position: relative;
+      font-weight: 500;
+    }
+    
+    .faq-answer {
+      padding: 20px;
+      background: white;
+      display: none;
+    }
+    
+    .faq-question:after {
+      content: '+';
+      position: absolute;
+      right: 20px;
+      transition: all 0.3s;
+    }
+    
+    .faq-question.active:after {
+      transform: rotate(45deg);
+    }
+    
+    .plus-card {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    
+    .skill-badge {
+      display: inline-block;
+      background: #e0f7fa;
+      color: #006064;
+      padding: 5px 15px;
+      border-radius: 20px;
+      margin: 5px;
+      font-size: 14px;
+    }
+  </style>
+  
+</head>
+
+<body class="courses-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="/assets/img/logo-wp-white.png" alt="Compass Academy Logo" style="height: 200px; margin-right: 10px;">
+        <h1>Compass Drive </h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+
+          <li class="dropdown"><a href="province.html"><span>province</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li class="dropdown"><a href="courses_nova-scotia.html"><span>Nova Scotia</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="citadel.html">Citadel Driving Academy</a></li>
+                  <li><a href="learn2drive.html">Learn2Drive</a></li>
+                  <li><a href="excel-driving-school.html">Excel Driving School</a></li>
+                  <li><a href="road-test-driving-school.html">Road Test Driving School</a></li>
+                  <li><a href="highschool-driving-academy.html">Highschool Driving Academy</a></li>
+                  <li><a href="greenzone-driving-school.html">Green Zone Driving School</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="login-acadamy.html" style="display: flex; align-items: center; gap: 6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0
+                        3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1
+                        12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+              </svg>
+              <span style="font-weight: 500;">Login / Signup</span>
+            </a>
+            <ul>
+              <li><a href="register-bridge.html">Acadamy</a></li>
+              <li><a href="register-bridge.html">student</a></li>
+            </ul>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title" style="background: url('assets/img/gifs/home-page3.gif') center center / cover no-repeat; position: relative; min-height: 300px;">
+      <!-- Dark overlay -->
+      <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1;"></div>
+
+          <!-- Foreground content -->
+      <div class="container" style="position: relative; z-index: 2; padding-top: 60px; padding-bottom: 60px; text-align: center;">
+        <h1 style="color: orange; font-size: 36px; font-weight: bold; margin-bottom: 20px;">Basic Driving Fundamentals</h1>
+        <nav class="breadcrumbs">
+          <ol style="list-style: none; display: flex; gap: 8px; justify-content: center; padding: 0; margin-top: 10px; color: #fff;">
+            <li><a href="index.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+            <li style="color: #fff;">› <a href="courses.html" style="color: #ddd; text-decoration: none;">Courses</a></li>
+	    <li class="current" style="color: #fff;">› Basic Driving Fundamentals</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses section" data-aos="fade-up">
+      <div class="container">
+        <!-- Course Header Section -->
+        <div class="course-hero" data-aos="fade-up">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <span class="course-badge">BEST SELLER</span>
+              <h2>Basic Driving Fundamentals</h2>
+              <p class="lead">Learn the essential skills needed to become a confident driver on the road.</p>
+              
+              <div class="d-flex flex-wrap align-items-center my-3">
+                <div class="rating">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="ms-1">4.5 (1,238 reviews)</span>
+                </div>
+                <div class="mx-3">
+                  <i class="bi bi-people-fill"></i> 
+                  <span>2,547 enrolled</span>
+                </div>
+                <div>
+                  <i class="bi bi-clock"></i> 
+                  <span>4 weeks</span>
+                </div>
+              </div>
+              
+              <div class="d-flex flex-wrap">
+                <div class="me-4 mb-2">
+                  <strong>Level:</strong> Beginner
+                </div>
+                <div class="me-4 mb-2">
+                  <strong>Schedule:</strong> Flexible
+                </div>
+                <div class="me-4 mb-2">
+                  <strong>Language:</strong> English, French
+                </div>
+              </div>
+              
+              <a href="#enroll" class="enroll-btn">Enroll Now <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+            <div class="col-md-4 text-center">
+              <img src="assets/img/logo-wp-white.png" alt="Course Logo" class="img-fluid" style="max-height: 200px;">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Course Features -->
+        <div class="row mb-5" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-md-3 mb-4">
+            <div class="course-feature">
+              <i class="bi bi-laptop"></i>
+              <h5>AI-Powered Learning</h5>
+              <p>Interactive lessons with AI feedback and simulations</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="course-feature">
+              <i class="bi bi-mortarboard"></i>
+              <h5>Certification</h5>
+              <p>Earn a certificate upon completion</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="course-feature">
+              <i class="bi bi-phone"></i>
+              <h5>Mobile Access</h5>
+              <p>Learn on the go with our mobile app</p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="course-feature">
+              <i class="bi bi-chat-dots"></i>
+              <h5>Instructor Support</h5>
+              <p>Get help from expert instructors</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <!-- Course Content -->
+          <div class="col-lg-8">
+            <!-- What You'll Learn Section -->
+            <div class="card mb-5" data-aos="fade-up">
+              <div class="card-body">
+                <h3 class="mb-4">What You'll Learn</h3>
+                <div class="row">
+                  <div class="col-md-6">
+                    <ul class="list-check">
+                      <li>Vehicle controls and instrumentation</li>
+                      <li>Basic maneuvering and parking techniques</li>
+                      <li>Defensive driving principles</li>
+                      <li>Road signs and traffic laws</li>
+                    </ul>
+                  </div>
+                  <div class="col-md-6">
+                    <ul class="list-check">
+                      <li>Handling different road conditions</li>
+                      <li>Emergency procedures</li>
+                      <li>Fuel-efficient driving techniques</li>
+                      <li>Pre-trip inspection and vehicle maintenance</li>
+                    </ul>
+                  </div>
+                </div>
+                
+                <h4 class="mt-4 mb-3">Skills You'll Gain</h4>
+                <div>
+                  <span class="skill-badge">Vehicle Control</span>
+                  <span class="skill-badge">Defensive Driving</span>
+                  <span class="skill-badge">Traffic Laws</span>
+                  <span class="skill-badge">Parking Techniques</span>
+                  <span class="skill-badge">Risk Assessment</span>
+                  <span class="skill-badge">Emergency Handling</span>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Course Modules -->
+            <div class="mb-5" data-aos="fade-up">
+              <h3 class="mb-4">Course Content</h3>
+              <p>3 series • 12 lessons • 15 hours of content</p>
+              
+              <div class="module-card">
+                <div class="module-header">
+                  Series 1: Getting Started with Driving
+                </div>
+                <div class="module-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Introduction to Vehicle Controls
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Quiz</span>
+                      </div>
+                      <span>25 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Understanding Dashboard Instruments
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Interactive</span>
+                      </div>
+                      <span>30 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Basic Starting and Stopping Procedures
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-warning">Simulation</span>
+                      </div>
+                      <span>45 min</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="module-card">
+                <div class="module-header">
+                  Series 2: On the Road
+                </div>
+                <div class="module-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Steering and Lane Control
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-warning">Simulation</span>
+                      </div>
+                      <span>40 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Speed Management and Following Distance
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Quiz</span>
+                      </div>
+                      <span>35 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Turning and Intersection Navigation
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-warning">Simulation</span>
+                      </div>
+                      <span>50 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Understanding Right of Way
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Interactive</span>
+                      </div>
+                      <span>30 min</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="module-card">
+                <div class="module-header">
+                  Series 3: Advanced Fundamentals
+                </div>
+                <div class="module-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Parking Techniques
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-warning">Simulation</span>
+                      </div>
+                      <span>55 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Driving in Different Weather Conditions
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Quiz</span>
+                      </div>
+                      <span>40 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Handling Emergencies
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-warning">Simulation</span>
+                      </div>
+                      <span>45 min</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>
+                        <i class="bi bi-play-circle me-2"></i>
+                        Eco-Friendly Driving Techniques
+                        <span class="badge bg-primary ms-2">Video</span>
+                        <span class="badge bg-info">Interactive</span>
+                      </div>
+                      <span>35 min</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Testimonials Section -->
+            <div class="mb-5" data-aos="fade-up">
+              <h3 class="mb-4">Student Testimonials</h3>
+              
+              <div class="row">
+                <div class="col-md-6 mb-4">
+                  <div class="testimonial-card">
+                    <p>"This course completely changed how I approach driving. The AI simulations helped me practice dangerous situations safely. I feel so much more confident on the road now!"</p>
+                    <div class="d-flex align-items-center mt-3">
+                      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Student" class="student-img">
+                      <div>
+                        <strong>Sarah Johnson</strong>
+                        <div class="rating">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="testimonial-card">
+                    <p>"The interactive quizzes and simulations made learning fun. I appreciated being able to learn at my own pace while still getting instructor feedback when I needed it."</p>
+                    <div class="d-flex align-items-center mt-3">
+                      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student" class="student-img">
+                      <div>
+                        <strong>Michael Chen</strong>
+                        <div class="rating">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-half"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="testimonial-card">
+                    <p>"As someone who was anxious about driving, this course was a game-changer. The gradual progression from basics to more complex skills built my confidence step by step."</p>
+                    <div class="d-flex align-items-center mt-3">
+                      <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Student" class="student-img">
+                      <div>
+                        <strong>Emma Rodriguez</strong>
+                        <div class="rating">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                  <div class="testimonial-card">
+                    <p>"The mixed media approach kept me engaged throughout the course. The videos, interactive elements, and simulations all worked together to create a comprehensive learning experience."</p>
+                    <div class="d-flex align-items-center mt-3">
+                      <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Student" class="student-img">
+                      <div>
+                        <strong>David Kim</strong>
+                        <div class="rating">
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                          <i class="bi bi-star-fill"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="mb-5" data-aos="fade-up">
+              <h3 class="mb-4">Frequently Asked Questions</h3>
+              
+              <div class="faq-item">
+                <div class="faq-question">Do I need any prior driving experience for this course?</div>
+                <div class="faq-answer">
+                  <p>No prior experience is necessary! This course is designed for complete beginners. We start with the very basics of vehicle operation and gradually progress to more advanced skills.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">How does the AI-powered learning work?</div>
+                <div class="faq-answer">
+                  <p>Our AI system analyzes your progress and adapts the content to your learning pace. It provides personalized feedback on simulations, identifies areas where you need improvement, and suggests additional practice exercises tailored to your needs.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">Can I access the course on mobile devices?</div>
+                <div class="faq-answer">
+                  <p>Yes! Our platform is fully responsive and works on smartphones, tablets, and computers. We also have a dedicated mobile app for iOS and Android that allows you to download lessons for offline viewing.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">How long will I have access to the course materials?</div>
+                <div class="faq-answer">
+                  <p>You'll have lifetime access to the course materials, including any future updates. This means you can revisit the content whenever you need a refresher.</p>
+                </div>
+              </div>
+              
+              <div class="faq-item">
+                <div class="faq-question">Will I receive a certificate upon completion?</div>
+                <div class="faq-answer">
+                  <p>Yes, after successfully completing all modules and passing the final assessment, you'll receive a certificate of completion that you can share on your LinkedIn profile or resume.</p>
+                </div>
+              </div>
+              
+              <div class="text-center mt-4">
+                <p>Still have questions? <a href="#contact" class="text-primary">Contact our support team</a></p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Sidebar -->
+          <div class="col-lg-4">
+            <!-- Enroll Card -->
+            <div class="card sticky-top mb-4" style="top: 100px;" data-aos="fade-left">
+              <div class="card-body text-center">
+                <h4 class="card-title">Enroll in This Course</h4>
+                <p class="card-text">Start your journey to becoming a confident driver today</p>
+                
+                <div class="py-3">
+                  <span class="h2 text-primary">$79.99</span>
+                  <span class="text-decoration-line-through text-muted ms-2">$129.99</span>
+                  <span class="badge bg-danger ms-2">38% OFF</span>
+                </div>
+                
+                <div class="d-grid gap-2">
+                  <a href="#enroll" class="btn btn-primary btn-lg">Enroll Now</a>
+                  <a href="#trial" class="btn btn-outline-primary">Start Free Trial</a>
+                </div>
+                
+                <div class="mt-4">
+                  <h6>This course includes:</h6>
+                  <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-play-circle-fill text-primary me-2"></i> 15 hours on-demand video</li>
+                    <li class="mb-2"><i class="bi bi-file-text-fill text-primary me-2"></i> 12 downloadable resources</li>
+                    <li class="mb-2"><i class="bi bi-phone-fill text-primary me-2"></i> Mobile and TV access</li>
+                    <li class="mb-2"><i class="bi bi-infinity text-primary me-2"></i> Full lifetime access</li>
+                    <li class="mb-2"><i class="bi bi-trophy-fill text-primary me-2"></i> Certificate of completion</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Instructor Card -->
+            <div class="card mb-4" data-aos="fade-left" data-aos-delay="100">
+              <div class="card-body text-center">
+                <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Instructor" class="rounded-circle mb-3" width="120">
+                <h4>Robert Williams</h4>
+                <p class="text-muted">Lead Driving Instructor</p>
+                <p>With over 15 years of experience in driver education, Robert has helped thousands of students become safe, confident drivers. He specializes in defensive driving techniques and anxiety reduction for nervous drivers.</p>
+                
+                <div class="d-flex justify-content-center">
+                  <a href="#" class="btn btn-sm btn-outline-secondary me-2">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                  <a href="#" class="btn btn-sm btn-outline-secondary me-2">
+                    <i class="bi bi-twitter"></i>
+                  </a>
+                  <a href="#" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-globe"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Progress Card -->
+            <div class="card mb-4" data-aos="fade-left" data-aos-delay="200">
+              <div class="card-body">
+                <h5 class="card-title">Student Progress</h5>
+                <div class="d-flex align-items-center mb-3">
+                  <div class="flex-grow-1">
+                    <div class="progress" style="height: 10px;">
+                      <div class="progress-bar" role="progressbar" style="width: 92%;" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                  <div class="ms-3">92%</div>
+                </div>
+                <p class="small text-muted">Average completion rate for this course</p>
+                
+                <div class="mt-4">
+                  <h6>Student demographics:</h6>
+                  <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-people-fill text-primary me-2"></i> 42% Beginner drivers</li>
+                    <li class="mb-2"><i class="bi bi-people-fill text-primary me-2"></i> 35% Refreshing skills</li>
+                    <li class="mb-2"><i class="bi bi-people-fill text-primary me-2"></i> 23% Anxious drivers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Compass Drive Plus Section -->
+        <div class="plus-card" data-aos="fade-up">
+          <h2 class="mb-3">Open New Doors with Compass Drive Plus</h2>
+          <p class="mb-4">Upgrade to our premium membership for unlimited access to all courses, exclusive content, and personalized coaching.</p>
+          
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <div class="bg-white rounded p-3 text-dark">
+                <h5>Basic</h5>
+                <h3>$9.99/mo</h3>
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-check-lg text-success me-2"></i> 1 course per month</li>
+                  <li><i class="bi bi-check-lg text-success me-2"></i> Limited simulations</li>
+                  <li><i class="bi bi-x-lg text-danger me-2"></i> No certificate</li>
+                </ul>
+                <a href="#" class="btn btn-outline-primary w-100">Select Plan</a>
+              </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <div class="bg-white rounded p-3 text-dark position-relative">
+                <span class="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-danger">Most Popular</span>
+                <h5>Plus</h5>
+                <h3>$19.99/mo</h3>
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-check-lg text-success me-2"></i> All courses</li>
+                  <li><i class="bi bi-check-lg text-success me-2"></i> Unlimited simulations</li>
+                  <li><i class="bi bi-check-lg text-success me-2"></i> Certificates</li>
+                </ul>
+                <a href="#" class="btn btn-primary w-100">Select Plan</a>
+              </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <div class="bg-white rounded p-3 text-dark">
+                <h5>Pro</h5>
+                <h3>$29.99/mo</h3>
+                <ul class="list-unstyled">
+                  <li><i class="bi bi-check-lg text-success me-2"></i> All courses</li>
+                  <li><i class="bi bi-check-lg text-success me-2"></i> 1-on-1 coaching</li>
+                  <li><i class="bi bi-check-lg text-success me-2"></i> Career support</li>
+                </ul>
+                <a href="#" class="btn btn-outline-primary w-100">Select Plan</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Compass Acadamy</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>290 Main Avet</p>
+            <p>Halifax, NS B3M 3V3</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 902-441-7441</span></p>
+            <p><strong>Email:</strong> <span>info@compassacademy.ca</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">About us</a></li>
+            <li><a href="index.html">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Online Courses</a></li>
+            <li><a href="#">Certification</a></li>
+            <li><a href="#">Driving Practice</a></li>
+            <li><a href="#">Instructor Support</a></li>
+            <li><a href="#">Road Test Prep</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Compass Acadamy</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    // FAQ toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const answer = question.nextElementSibling;
+          const isActive = question.classList.contains('active');
+          
+          // Close all answers
+          document.querySelectorAll('.faq-answer').forEach(ans => {
+            ans.style.display = 'none';
+          });
+          document.querySelectorAll('.faq-question').forEach(q => {
+            q.classList.remove('active');
+          });
+          
+          // Open clicked answer if it wasn't already active
+          if (!isActive) {
+            answer.style.display = 'block';
+            question.classList.add('active');
+          }
+        });
+      });
+      
+      // Initialize AOS animations
+      if (typeof AOS !== 'undefined') {
+        AOS.init({
+          duration: 1000,
+          easing: 'ease-in-out',
+          once: true,
+          mirror: false
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

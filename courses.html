@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Courses - Compass Academy</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/logo-wp-white.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: Hidayah
+  * Template URL: https://bootstrapmade.com/hidayah-free-simple-html-template-for-corporate/
+  * Updated: Aug 07 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  
+  <style>
+    /* Custom styles for courses page */
+    .hero-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/img/gifs/home-page3.gif') center center;
+      background-size: cover;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+    
+    .hero-content {
+      text-align: center;
+      color: white;
+      padding: 60px 20px;
+    }
+    
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .hero-content .sub-name {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #ffa600;
+    }
+    
+    .hero-content .motto {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+    
+    .free-trial-btn {
+      background: #428bca;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+      margin-top: 20px;
+      border: 2px solid #428bca;
+    }
+    
+    .free-trial-btn:hover {
+      background: transparent;
+      color: #428bca;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-size: 2rem;
+      color: #333;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .section-title h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: #428bca;
+    }
+    
+    .filters {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .search-box {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-size: 1rem;
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #777;
+    }
+    
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+    
+    .filter-btn {
+      background: #e9ecef;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: #428bca;
+      color: white;
+    }
+    
+    .course-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+    
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .course-img {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .course-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .course-card:hover .course-img img {
+      transform: scale(1.1);
+    }
+    
+    .course-content {
+      padding: 20px;
+    }
+    
+    .course-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    
+    .course-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+    
+    .course-price.free {
+      color: #28a745;
+    }
+    
+    .course-price.paid {
+      color: #428bca;
+    }
+    
+    .academy-badge {
+      display: inline-block;
+      background: #e9ecef;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+    
+    .btn-enroll {
+      display: inline-block;
+      padding: 10px 25px;
+      background: #428bca;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .btn-enroll:hover {
+      background: #357abd;
+      transform: translateY(-3px);
+    }
+    
+    .btn-enroll.free {
+      background: #28a745;
+    }
+    
+    .btn-enroll.free:hover {
+      background: #218838;
+    }
+    
+    .how-it-works {
+      background: #f8f9fa;
+      padding: 80px 0;
+      position: relative;
+    }
+    
+    .how-it-works:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('assets/img/gifs/pic2.jpg') center center no-repeat;
+      background-size: cover;
+      opacity: 0.1;
+      z-index: 1;
+    }
+    
+    .how-it-works .container {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-card {
+      text-align: center;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .step-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: #428bca;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 2rem;
+    }
+    
+    .academies-section {
+      padding: 80px 0;
+    }
+    
+    .academy-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .academy-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .academy-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    
+    .academy-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .academy-card:hover .academy-img img {
+      transform: scale(1.1);
+    }
+    
+    .academy-content {
+      padding: 20px;
+    }
+    
+    .academy-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    
+    .testimonials-section {
+      background: #f8f9fa;
+      padding: 80px 0;
+    }
+    
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .testimonial-card:before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 5rem;
+      color: #428bca;
+      opacity: 0.1;
+      font-family: serif;
+      line-height: 1;
+    }
+    
+    .testimonial-content {
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+    
+    .author-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: 15px;
+    }
+    
+    .author-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .author-info h4 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    
+    .author-info p {
+      margin: 0;
+      color: #777;
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero-content .sub-name {
+        font-size: 1.2rem;
+      }
+      
+      .filter-options {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body class="courses-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+        <img src="/assets/img/logo-wp-white.png" alt="Compass Academy Logo" style="height: 200px; margin-right: 10px;">
+        <h1>Compass Academy</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+
+          <li class="dropdown"><a href="province.html"><span>province</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li class="dropdown"><a href="courses_nova-scotia.html"><span>Nova Scotia</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="citadel.html">Citadel Driving Academy</a></li>
+                  <li><a href="learn2drive.html">Learn2Drive</a></li>
+                  <li><a href="excel-driving-school.html">Excel Driving School</a></li>
+                  <li><a href="road-test-driving-school.html">Road Test Driving School</a></li>
+                  <li><a href="highschool-driving-academy.html">Highschool Driving Academy</a></li>
+                  <li><a href="greenzone-driving-school.html">Green Zone Driving School</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="login-acadamy.html" style="display: flex; align-items: center; gap: 6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                  stroke-width="1.5" stroke="currentColor" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 1 1-6.75 0
+                        3.375 3.375 0 0 1 6.75 0ZM3 19.235v-.11a6.375 6.375 0 0 1
+                        12.75 0v.109A12.318 12.318 0 0 1 9.374 21c-2.331 0-4.512-.645-6.374-1.766Z" />
+              </svg>
+              <span style="font-weight: 500;">Login / Signup</span>
+            </a>
+            <ul>
+              <li><a href="register-bridge.html">Acadamy</a></li>
+              <li><a href="register-bridge.html">student</a></li>
+            </ul>
+          </li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div class="page-title" style="background: url('assets/img/gifs/home-page3.gif') center center / cover no-repeat; position: relative; min-height: 300px;">
+      <!-- Dark overlay -->
+      <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 1;"></div>
+
+          <!-- Foreground content -->
+      <div class="container" style="position: relative; z-index: 2; padding-top: 60px; padding-bottom: 60px; text-align: center;">
+        <h1 style="color: orange; font-size: 36px; font-weight: bold; margin-bottom: 20px;">Navigate Your Future with Confidence</h1>
+        <nav class="breadcrumbs">
+          <ol style="list-style: none; display: flex; gap: 8px; justify-content: center; padding: 0; margin-top: 10px; color: #fff;">
+            <li><a href="index.html" style="color: #ddd; text-decoration: none;">Home</a></li>
+            <li class="current" style="color: #fff;">› Courses</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses section" data-aos="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Driving Courses</h2>
+          <p>Find the perfect course to match your learning needs</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" placeholder="Search courses...">
+          </div>
+          <div class="filter-options">
+            <button class="filter-btn active">All Courses</button>
+            <button class="filter-btn">Beginner</button>
+            <button class="filter-btn">Intermediate</button>
+            <button class="filter-btn">Advanced</button>
+            <button class="filter-btn">Free</button>
+            <button class="filter-btn">Paid</button>
+          </div>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="row">
+          <!-- Free Course 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/driving-fund.jpg" alt="Basic Driving Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Learn2Drive</span>
+                <h3>Basic Driving Fundamentals</h3>
+                <p>Learn the essential skills needed to become a confident driver on the road.</p>
+                <div class="course-price free">Free</div>
+                <a href="register-bridge.html" class="btn-enroll free">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Free Course 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/trafic.jpg" alt="Traffic Rules Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Citadel Academy</span>
+                <h3>Traffic Rules & Regulations</h3>
+                <p>Master all traffic signs, signals, and road rules for safe driving.</p>
+                <div class="course-price free">Free</div>
+                <a href="register-bridge.html" class="btn-enroll free">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Free Course 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/defensive.jpg" alt="Defensive Driving Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Green Zone</span>
+                <h3>Defensive Driving Techniques</h3>
+                <p>Learn advanced techniques to anticipate and avoid potential driving hazards.</p>
+                <div class="course-price free">Free</div>
+                <a href="register-bridge.html" class="btn-enroll free">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paid Course 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/complete_dm.png" alt="Complete Driving Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Road Test Pro</span>
+                <h3>Complete Driving Mastery</h3>
+                <p>Comprehensive course covering all aspects of driving with practical sessions.</p>
+                <div class="course-price paid">$299</div>
+                <a href="register-bridge.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paid Course 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/night-highway.jpg" alt="Night Driving Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Highschool Academy</span>
+                <h3>Night & Highway Driving</h3>
+                <p>Specialized training for night driving and highway navigation skills.</p>
+                <div class="course-price paid">$199</div>
+                <a href="register-bridge.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paid Course 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="course-card">
+              <div class="course-img">
+                <img src="assets/img/advance.jpg" alt="Advanced Course">
+              </div>
+              <div class="course-content">
+                <span class="academy-badge">Excel Driving</span>
+                <h3>Advanced Driving Skills</h3>
+                <p>Master complex driving scenarios and emergency response techniques.</p>
+                <div class="course-price paid">$349</div>
+                <a href="register-bridge.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" data-aos="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>How Our Courses Work</h2>
+          <p>Simple steps to get you driving with confidence</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="step-card">
+              <div class="step-icon">
+                <i class="bi bi-search"></i>
+              </div>
+              <h3>Find Your Course</h3>
+              <p>Browse our selection of courses and choose the one that fits your needs.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="step-card">
+              <div class="step-icon">
+                <i class="bi bi-person-plus"></i>
+              </div>
+              <h3>Enroll & Pay</h3>
+              <p>Sign up for your chosen course and complete the payment process.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="step-card">
+              <div class="step-icon">
+                <i class="bi bi-laptop"></i>
+              </div>
+              <h3>Start Learning</h3>
+              <p>Access your course materials and begin learning at your own pace.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="step-card">
+              <div class="step-icon">
+                <i class="bi bi-award"></i>
+              </div>
+              <h3>Get Certified</h3>
+              <p>Complete your course and receive your official driving certificate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academies Section -->
+    <section class="academies-section" data-aos="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Driving Academies</h2>
+          <p>Trusted by thousands of students across Nova Scotia</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-3 col-md-6">
+            <div class="academy-card">
+              <div class="academy-img">
+                <img src="assets/img/gifs/citadel.jpg" alt="Citadel Driving Academy">
+              </div>
+              <div class="academy-content">
+                <h3>Citadel Driving Academy</h3>
+                <p>Premium driving education with certified instructors.</p>
+                <a href="citadel.html" class="btn-enroll">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="academy-card">
+              <div class="academy-img">
+                <img src="assets/img/gifs/learn2drive.jpg" alt="Learn2Drive">
+              </div>
+              <div class="academy-content">
+                <h3>Learn2Drive</h3>
+                <p>Modern approach to driver education with flexible scheduling.</p>
+                <a href="learn2drive.html" class="btn-enroll">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="academy-card">
+              <div class="academy-img">
+                <img src="assets/img/gifs/exel.jpg" alt="Excel Driving School">
+              </div>
+              <div class="academy-content">
+                <h3>Excel Driving School</h3>
+                <p>Excellence in driving instruction since 2005.</p>
+                <a href="excel-driving-school.html" class="btn-enroll">Learn More</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="academy-card">
+              <div class="academy-img">
+                <img src="assets/img/gifs/greenzone.jpg" alt="Green Zone Driving School">
+              </div>
+              <div class="academy-content">
+                <h3>Green Zone Driving School</h3>
+                <p>Eco-friendly driving school with hybrid training vehicles.</p>
+                <a href="greenzone-driving-school.html" class="btn-enroll">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section" data-aos="fade-up">
+      <div class="container">
+        <div class="section-title">
+          <h2>Student Testimonials</h2>
+          <p>Hear from our successful graduates</p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                <p>Compass Academy's courses helped me pass my driving test on the first try! The instructors were patient and knowledgeable.</p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-img">
+                  <img src="assets/img/testimonials/testimonials-1.jpg" alt="Sarah Johnson">
+                </div>
+                <div class="author-info">
+                  <h4>Sarah Johnson</h4>
+                  <p>License Obtained: Jan 2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                <p>The free courses provided a solid foundation for my driving skills. I especially appreciated the defensive driving techniques.</p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-img">
+                  <img src="assets/img/testimonials/testimonials-2.jpg" alt="Michael Chen">
+                </div>
+                <div class="author-info">
+                  <h4>Michael Chen</h4>
+                  <p>License Obtained: Mar 2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <div class="testimonial-card">
+              <div class="testimonial-content">
+                <p>As an international student, the traffic rules course was invaluable. It helped me understand Canadian road signs quickly.</p>
+              </div>
+              <div class="testimonial-author">
+                <div class="author-img">
+                  <img src="assets/img/testimonials/testimonials-3.jpg" alt="Emma Rodriguez">
+                </div>
+                <div class="author-info">
+                  <h4>Emma Rodriguez</h4>
+                  <p>License Obtained: Feb 2024</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+            <span class="sitename">Compass Acadamy</span>
+          </a>
+          <div class="footer-contact pt-3">
+            <p>290 Main Avet</p>
+            <p>Halifax, NS B3M 3V3</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 902-441-7441</span></p>
+            <p><strong>Email:</strong> <span>info@compassacademy.ca</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html">About us</a></li>
+            <li><a href="index.html">Services</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Online Courses</a></li>
+            <li><a href="#">Certification</a></li>
+            <li><a href="#">Driving Practice</a></li>
+            <li><a href="#">Instructor Support</a></li>
+            <li><a href="#">Road Test Prep</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">Compass Acadamy</strong> <span>All Rights Reserved</span></p>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

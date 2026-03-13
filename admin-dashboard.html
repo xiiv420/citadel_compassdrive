@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compass Drive - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3f37c9;
+            --secondary: #4cc9f0;
+            --secondary-dark: #4895ef;
+            --accent: #f72585;
+            --accent-dark: #7209b7;
+            --warning: #f8961e;
+            --warning-dark: #f9844a;
+            --success: #2ec4b6;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --sidebar-width: 250px;
+            --header-height: 120px;
+            --transition: all 0.3s ease;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --card-radius: 16px;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            transition: var(--transition);
+            z-index: 100;
+            background: var(--dark); /* Fallback background */
+        }
+
+        .sidebar-header {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .sidebar-header h2 {
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Sidebar Sections */
+        .menu-section {
+            margin: 0.5rem 0.75rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-section:hover {
+            transform: translateX(5px);
+        }
+
+        .section-1 {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .section-2 {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+        }
+
+        .section-3 {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        }
+
+        .section-4 {
+            background: linear-gradient(135deg, var(--warning) 0%, var(--warning-dark) 100%);
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+            border-radius: 8px;
+            margin: 0.25rem 0.5rem;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu i {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+        }
+
+        /* Header */
+        header {
+            height: var(--header-height);
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(/assets/img/gifs/home-page3.gif);
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            width: 300px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            margin-left: 0.75rem;
+            width: 100%;
+            outline: none;
+            color: white;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .user-profile {
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-profile img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Dashboard Content */
+        .dashboard {
+            padding: 2rem;
+            background: #f0f2f5;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.75rem;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-right: 1.25rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Charts */
+        .charts {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.75rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container:hover {
+            transform: translateY(-3px);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .chart-header select {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.75rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recent-activity::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .activity-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .activity-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.25rem;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-item:hover .activity-icon {
+            transform: scale(1.1);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .activity-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+            align-self: center;
+            white-space: nowrap;
+            transition: color 0.3s ease;
+        }
+
+        .activity-item:hover .activity-time {
+            color: var(--primary);
+        }
+
+        /* Enhanced Visual Design */
+        .dashboard {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.05) 100%);
+            clip-path: ellipse(80% 60% at 50% 0%);
+            z-index: 0;
+        }
+
+        .dashboard > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Elements */
+        .stat-card, .chart-container, .recent-activity {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover, .chart-container:hover, .recent-activity:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Gradient Borders */
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .chart-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        }
+
+        /* Animated Charts */
+        .chart-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        }
+
+        .chart-header {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Card Flip Animation */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+            margin-bottom: 1.5rem;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--card-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, white 0%, #f8f9ff 100%);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(67, 97, 238, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(67, 97, 238, 0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .dashboard > * {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .dashboard > *:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard > *:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard > *:nth-child(3) { animation-delay: 0.3s; }
+        .dashboard > *:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Enhanced Card Animations */
+        .stat-card {
+            animation: fadeIn 0.5s ease forwards;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, white 0%, #f8f9ff 100%);
+            animation: pulse 2s infinite;
+        }
+
+        .stat-card:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            margin: 1rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            animation: progressAnimation 3s ease-in-out;
+        }
+
+        @keyframes progressAnimation {
+            from {
+                width: 0;
+            }
+        }
+
+        /* Animated Counters */
+        .counter {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Card Flip Animation */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 200px;
+            perspective: 1000px;
+            margin-bottom: 1.5rem;
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: var(--card-radius);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, white 0%, #f8f9ff 100%);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* Animated Charts */
+        .chart-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        }
+
+        .chart-header {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Particle Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(67, 97, 238, 0.5);
+            animation: float 5s infinite ease-in-out;
+        }
+
+        /* Enhanced Visual Design */
+        .dashboard {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(67, 97, 238, 0.05) 100%);
+            clip-path: ellipse(80% 60% at 50% 0%);
+            z-index: 0;
+        }
+
+        .dashboard > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Elements */
+        .stat-card, .chart-container, .recent-activity {
+            cursor: pointer;
+        }
+
+        .stat-card:hover, .chart-container:hover, .recent-activity:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .charts {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+            }
+            
+            .sidebar-header h2,
+            .sidebar-menu span {
+                display: none;
+            }
+            
+            .sidebar-menu a {
+                justify-content: center;
+                padding: 1.25rem;
+            }
+            
+            .sidebar-menu i {
+                margin-right: 0;
+                font-size: 1.4rem;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+            
+            header {
+                height: 80px;
+                padding: 0 1.5rem;
+            }
+            
+            .search-bar {
+                width: 180px;
+            }
+            
+            .user-profile span {
+                display: none;
+            }
+        }
+
+        /* Calendar Styles */
+        .calendar {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .calendar-nav {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day-header {
+            text-align: center;
+            font-weight: bold;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .calendar-day:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+        }
+
+        .calendar-day.today {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 300px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+        }
+
+        .client-message {
+            text-align: left;
+        }
+
+        .admin-message {
+            text-align: right;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .message-content {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            display: inline-block;
+            max-width: 80%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .client-message .message-content {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-message .message-content {
+            background: #e9ecef;
+            color: var(--dark);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Product List Styles */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .product-item:hover {
+            transform: translateX(5px);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .product-info h3 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1rem;
+        }
+
+        .product-info p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .product-sales {
+            text-align: right;
+        }
+
+        .sales-count {
+            display: block;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .sales-amount {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Map Styles */
+        .map-container {
+            position: relative;
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .canada-map {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-province {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .map-province:hover {
+            transform: scale(1.05);
+            opacity: 1 !important;
+        }
+
+        .map-province span {
+            font-size: 0.7rem;
+        }
+
+        .province-stats {
+            font-size: 0.6rem;
+            margin-top: 2px;
+        }
+
+        .map-legend {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar {
+                display: none;
+            }
+            
+            .dashboard {
+                padding: 1.5rem 1rem;
+            }
+            
+            .stat-card {
+                padding: 1.25rem;
+            }
+            
+            .chart-container,
+            .recent-activity {
+                padding: 1.25rem;
+            }
+            
+            .activity-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .activity-icon {
+                margin-bottom: 1rem;
+            }
+            
+            .activity-time {
+                align-self: flex-start;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/img/logo-wp-white.png" style=" width: 50px;"></img>
+            <h2>Compass Drive</h2>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-section section-1">
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="menu-section section-2">
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Accounts</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="menu-section section-3">
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Canada Map</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="menu-section section-4">
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-address-book"></i>
+                            <span>Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="user-profile">
+                <i class="fas fa-bell"></i>
+                <div style="margin: 0 1rem;">|</div>
+                <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="User">
+                <span>Admin User</span>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1>Dashboard Overview</h1>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--primary);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="counter">5,248</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--success);">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="counter">12,548</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--warning);">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="counter">$24,894</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: var(--danger);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 class="counter">68.2%</h3>
+                        <p>Conversion Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Performance Metrics</h2>
+                        <select>
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Website Traffic</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%; background: linear-gradient(90deg, var(--primary), var(--secondary));"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>User Engagement</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 72%; background: linear-gradient(90deg, var(--accent), var(--accent-dark));"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Conversion Rate</span>
+                            <span>68%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 68%; background: linear-gradient(90deg, var(--warning), var(--warning-dark));"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Quick Stats</h2>
+                        <select>
+                            <option>All Time</option>
+                            <option>This Year</option>
+                            <option>This Month</option>
+                        </select>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-tachometer-alt" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                <h3>Performance</h3>
+                                <p>Click to view details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Performance</h3>
+                                <p>System running at optimal efficiency</p>
+                                <p>99.9% uptime</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fas fa-bell" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                                <h3>Notifications</h3>
+                                <p>Click to view details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Notifications</h3>
+                                <p>3 unread messages</p>
+                                <p>2 pending actions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Revenue Overview</h2>
+                        <select>
+                            <option>Last 7 Days</option>
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                        </select>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>User Distribution</h2>
+                        <select>
+                            <option>All Time</option>
+                            <option>This Year</option>
+                            <option>This Month</option>
+                        </select>
+                    </div>
+                    <canvas id="userChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <div class="chart-header">
+                    <h2>Recent Activity</h2>
+                    <a href="#">View All</a>
+                </div>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: var(--success);">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h3>New Order Received</h3>
+                            <p>Customer: John Doe placed a new order for $245.99</p>
+                        </div>
+                        <div class="activity-time">2m ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: var(--primary);">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h3>New User Registered</h3>
+                            <p>Sarah Johnson joined the platform</p>
+                        </div>
+                        <div class="activity-time">15m ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: var(--warning);">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h3>High Traffic Alert</h3>
+                            <p>Website traffic increased by 78% compared to yesterday</p>
+                        </div>
+                        <div class="activity-time">1h ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon" style="background-color: var(--info);">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h3>Product Update</h3>
+                            <p>New product "Wireless Earbuds" added to inventory</p>
+                        </div>
+                        <div class="activity-time">3h ago</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- New Dashboard Sections -->
+            <div class="charts">
+                <!-- Calendar Section -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Calendar</h2>
+                        <select>
+                            <option>August 2023</option>
+                            <option>September 2023</option>
+                            <option>October 2023</option>
+                        </select>
+                    </div>
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button class="calendar-nav"><i class="fas fa-chevron-left"></i></button>
+                            <h3>August 2023</h3>
+                            <button class="calendar-nav"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-day-header">Sun</div>
+                            <div class="calendar-day-header">Mon</div>
+                            <div class="calendar-day-header">Tue</div>
+                            <div class="calendar-day-header">Wed</div>
+                            <div class="calendar-day-header">Thu</div>
+                            <div class="calendar-day-header">Fri</div>
+                            <div class="calendar-day-header">Sat</div>
+                            <!-- Calendar days would be generated here -->
+                            <div class="calendar-day">1</div>
+                            <div class="calendar-day">2</div>
+                            <div class="calendar-day">3</div>
+                            <div class="calendar-day">4</div>
+                            <div class="calendar-day">5</div>
+                            <div class="calendar-day">6</div>
+                            <div class="calendar-day">7</div>
+                            <div class="calendar-day">8</div>
+                            <div class="calendar-day">9</div>
+                            <div class="calendar-day">10</div>
+                            <div class="calendar-day">11</div>
+                            <div class="calendar-day">12</div>
+                            <div class="calendar-day">13</div>
+                            <div class="calendar-day">14</div>
+                            <div class="calendar-day">15</div>
+                            <div class="calendar-day">16</div>
+                            <div class="calendar-day">17</div>
+                            <div class="calendar-day">18</div>
+                            <div class="calendar-day">19</div>
+                            <div class="calendar-day">20</div>
+                            <div class="calendar-day">21</div>
+                            <div class="calendar-day today">22</div>
+                            <div class="calendar-day">23</div>
+                            <div class="calendar-day">24</div>
+                            <div class="calendar-day">25</div>
+                            <div class="calendar-day">26</div>
+                            <div class="calendar-day">27</div>
+                            <div class="calendar-day">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                            <div class="calendar-day">31</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Section -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Client Chat</h2>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages">
+                            <div class="message client-message">
+                                <div class="message-sender">Client</div>
+                                <div class="message-content">Hi, I have a question about my order #12345</div>
+                                <div class="message-time">10:30 AM</div>
+                            </div>
+                            <div class="message admin-message">
+                                <div class="message-sender">Admin</div>
+                                <div class="message-content">Hello! I can help you with that. What would you like to know?</div>
+                                <div class="message-time">10:32 AM</div>
+                            </div>
+                            <div class="message client-message">
+                                <div class="message-sender">Client</div>
+                                <div class="message-content">When will it be delivered?</div>
+                                <div class="message-time">10:35 AM</div>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" placeholder="Type your message...">
+                            <button><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Selling Products and Canada Map -->
+            <div class="charts">
+                <!-- Top Selling Products -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Top Selling Products</h2>
+                        <select>
+                            <option>This Month</option>
+                            <option>This Quarter</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="product-list">
+                        <div class="product-item">
+                            <div class="product-info">
+                                <h3>Wireless Headphones</h3>
+                                <p>Electronics</p>
+                            </div>
+                            <div class="product-sales">
+                                <span class="sales-count">1,245 sold</span>
+                                <span class="sales-amount">$24,900</span>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-info">
+                                <h3>Smart Watch</h3>
+                                <p>Wearables</p>
+                            </div>
+                            <div class="product-sales">
+                                <span class="sales-count">876 sold</span>
+                                <span class="sales-amount">$17,520</span>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-info">
+                                <h3>Bluetooth Speaker</h3>
+                                <p>Audio</p>
+                            </div>
+                            <div class="product-sales">
+                                <span class="sales-count">654 sold</span>
+                                <span class="sales-amount">$9,810</span>
+                            </div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-info">
+                                <h3>Phone Case</h3>
+                                <p>Accessories</p>
+                            </div>
+                            <div class="product-sales">
+                                <span class="sales-count">543 sold</span>
+                                <span class="sales-amount">$2,715</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Canada Map -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Client Locations (Canada)</h2>
+                        <select>
+                            <option>All Provinces</option>
+                            <option>Ontario</option>
+                            <option>Quebec</option>
+                        </select>
+                    </div>
+                    <div class="map-container">
+                        <div class="canada-map">
+                            <!-- Simplified map representation -->
+                            <div class="map-province" data-province="ON" style="background-color: var(--primary); width: 40%; height: 60%; position: absolute; top: 30%; left: 20%; opacity: 0.8;">
+                                <span>ON</span>
+                                <div class="province-stats">42%</div>
+                            </div>
+                            <div class="map-province" data-province="BC" style="background-color: var(--success); width: 20%; height: 30%; position: absolute; top: 20%; left: 5%; opacity: 0.7;">
+                                <span>BC</span>
+                                <div class="province-stats">22%</div>
+                            </div>
+                            <div class="map-province" data-province="QC" style="background-color: var(--warning); width: 30%; height: 25%; position: absolute; top: 25%; left: 60%; opacity: 0.6;">
+                                <span>QC</span>
+                                <div class="province-stats">18%</div>
+                            </div>
+                            <div class="map-province" data-province="AB" style="background-color: var(--accent); width: 25%; height: 20%; position: absolute; top: 40%; left: 30%; opacity: 0.5;">
+                                <span>AB</span>
+                                <div class="province-stats">10%</div>
+                            </div>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--primary);"></div>
+                                <span>Ontario</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--success);"></div>
+                                <span>British Columbia</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--warning);"></div>
+                                <span>Quebec</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: var(--accent);"></div>
+                                <span>Alberta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            const revenueChart = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 19000, 15000, 22000, 18000, 24000, 30000],
+                        borderColor: '#4361ee',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                drawBorder: false
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            // User Chart
+            const userCtx = document.getElementById('userChart').getContext('2d');
+            const userChart = new Chart(userCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['New Users', 'Returning Users', 'Inactive Users'],
+                    datasets: [{
+                        data: [35, 45, 20],
+                        backgroundColor: [
+                            '#4361ee',
+                            '#4cc9f0',
+                            '#f8961e'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+
+            // Animated counters
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target') || +counter.innerText.replace(/,/g, '');
+                    const count = +counter.innerText.replace(/,/g, '');
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + target / speed).toLocaleString();
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                };
+                
+                // Set initial data-target attribute
+                const currentValue = +counter.innerText.replace(/,/g, '');
+                counter.setAttribute('data-target', currentValue);
+                counter.innerText = '0';
+                
+                // Start animation when element is in viewport
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                
+                observer.observe(counter);
+            });
+
+            // Add particle background to header
+            const header = document.querySelector('header');
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles';
+            header.appendChild(particlesContainer);
+
+            // Create particles
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 10 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.background = `rgba(${Math.random() * 100 + 155}, ${Math.random() * 100 + 155}, 255, ${Math.random() * 0.5 + 0.3})`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
